@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sitios Web Paraguay | Luis Anibal Aguilera</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --azul-fondo: #001a4d;
+            --azul-footer: #0a002e;
+            --azul-brillo: #00a8ff;
+            --blanco: #ffffff;
+            --gris-claro: #f4f4f4;
+            --violeta-iconos: #2b1a7d;
+            --whatsapp-green: #25d366;
+        }
+
+        /* ANIMACIONES */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        body { margin: 0; font-family: 'Segoe UI', sans-serif; background-color: var(--azul-fondo); color: var(--blanco); overflow-x: hidden; width: 100%; }
+
+        /* --- NAVBAR --- */
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 5%; background: rgba(0, 0, 0, 0.8);
+            position: fixed; width: 100%; box-sizing: border-box; top: 0; left: 0;
+            z-index: 1000; backdrop-filter: blur(8px);
+        }
+        .logo-nav img { height: 50px; }
+        .nav-links { list-style: none; display: flex; gap: 15px; padding: 0; }
+        .nav-links a { color: white; text-decoration: none; font-weight: bold; font-size: 0.8rem; text-transform: uppercase; }
+
+        /* --- HERO --- */
+        .hero {
+            min-height: 100vh; display: flex; justify-content: space-between; align-items: center;
+            padding: 100px 10% 40px 10%; position: relative;
+            background: radial-gradient(circle at 75% 50%, #003399 0%, #001a4d 100%);
+            overflow: hidden; box-sizing: border-box;
+        }
+        .hero-text { z-index: 10; max-width: 600px; animation: fadeInUp 0.8s ease-out forwards; }
+        .hero-text h1 { font-size: clamp(2.2rem, 8vw, 3.5rem); line-height: 1.1; margin: 0; font-weight: 900; }
+        .hero-text p { font-size: 1.2rem; margin: 20px 0; }
+        
+        .badge-24h {
+            display: inline-block; background: #ff4757; color: white; padding: 6px 15px;
+            border-radius: 50px; font-weight: bold; font-size: 0.9rem; margin-bottom: 15px;
+            box-shadow: 0 0 15px rgba(255, 71, 87, 0.5);
+        }
+
+        .btn-plan {
+            display: inline-block; padding: 15px 35px;
+            background-color: var(--azul-brillo); color: white;
+            text-decoration: none; font-weight: bold; border-radius: 5px;
+            text-transform: uppercase; transition: 0.3s;
+        }
+        .btn-plan:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(0, 168, 255, 0.4); }
+
+        .hero-image-container { z-index: 10; animation: fadeInUp 1s ease-out 0.2s forwards; opacity: 0; }
+        .hero-image-container img { width: 420px; filter: drop-shadow(0 0 35px rgba(0, 168, 255, 0.4)); }
+
+        /* --- SERVICIOS --- */
+        .que-ofrecemos { padding: 80px 5%; background-color: var(--blanco); color: #333; text-align: center; }
+        .que-ofrecemos h2 { font-size: clamp(1.8rem, 5vw, 2.5rem); color: var(--azul-fondo); margin-bottom: 40px; font-weight: 800; }
+        .grid-detalles { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .item-detalle { padding: 30px; border: 1px solid #eee; border-radius: 12px; transition: 0.4s; background: #fff; }
+        .item-detalle:hover { transform: translateY(-10px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .item-detalle i { font-size: 3rem; color: var(--azul-brillo); margin-bottom: 20px; }
+
+        /* --- CARACTERÍSTICAS (LOS 6 ICONOS) --- */
+        .que-hacemos { padding: 80px 5%; background-color: var(--gris-claro); color: #333; text-align: center; }
+        .grid-servicios { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; max-width: 1300px; margin: 0 auto; }
+        .card-servicio { background: white; padding: 30px; border-radius: 8px; display: flex; align-items: flex-start; text-align: left; gap: 20px; transition: 0.3s; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .card-servicio:hover { transform: scale(1.02); }
+        .icon-container { background: var(--violeta-iconos); min-width: 70px; height: 70px; border-radius: 50%; display: flex; justify-content: center; align-items: center; flex-shrink: 0; }
+        .icon-container i { color: white; font-size: 1.8rem; }
+
+        /* --- BLOG ACORDEÓN --- */
+        .faq-item { border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 5px; }
+        .faq-question { display: flex; justify-content: space-between; align-items: center; cursor: pointer; padding: 12px 0; transition: 0.3s; }
+        .faq-question:hover { color: var(--azul-brillo); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); font-size: 0.85rem; opacity: 0; line-height: 1.4; text-align: left; }
+        .faq-item.active .faq-answer { max-height: 150px; opacity: 1; padding-bottom: 15px; }
+        .faq-item.active i { transform: rotate(180deg); color: var(--azul-brillo); }
+        .faq-question i { transition: transform 0.4s; font-size: 0.8rem; }
+
+        /* --- FOOTER & PAGOS --- */
+        .main-footer { background-color: var(--azul-footer); padding: 80px 8% 40px 8%; color: white; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; }
+        .dev-card { margin-top: 25px; display: flex; align-items: center; gap: 15px; background: rgba(255,255,255,0.05); padding: 12px; border-radius: 10px; }
+        .dev-img { width: 50px; height: 50px; border-radius: 50%; background-color: #555; display: flex; justify-content: center; align-items: center; overflow: hidden; border: 1px solid #777; }
+        .dev-img i { font-size: 35px; color: #ccc; margin-top: 8px; }
+
+        .pagos-container { text-align: center; margin-top: 50px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); }
+        .metodos-pago { display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 15px; }
+        .metodos-pago img { max-height: 30px; transition: 0.3s; filter: none; opacity: 1; }
+        .metodos-pago img:hover { transform: scale(1.1); }
+
+        .btn-whatsapp { position: fixed; bottom: 20px; right: 20px; background: var(--whatsapp-green); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 30px; z-index: 2000; text-decoration: none; transition: 0.3s; }
+        .btn-whatsapp:hover { transform: scale(1.1); }
+        
+        @media (max-width: 768px) {
+            .hero { flex-direction: column; text-align: center; padding-top: 130px; }
+            .hero-image-container img { width: 280px; margin-top: 40px; }
+            .card-servicio { flex-direction: column; align-items: center; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-nav"><img src="imagen_logo.png" alt="Logo"></div>
+        <nav><ul class="nav-links"><li><a href="inicio.html">Inicio</a></li><li><a href="planes.index.html">Planes</a></li><li><a href="https://wa.me/595981752804" target="_blank">Contacto</a></li></ul></nav>
+    </header>
+
+    <a href="https://wa.me/595981752804" class="btn-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+    <section class="hero">
+        <div class="hero-text">
+            <div class="badge-24h">🚀 TU WEB LISTA EN 24 HORAS</div>
+            <h1>PÁGINA WEB<br>PARAGUAY</h1>
+            <p>Diseño profesional en Pedro Juan Caballero con entrega garantizada en tiempo récord para que tu negocio crezca en digital.</p>
+            <a href="planes.index.html" class="btn-plan">Elegí tu plan</a>
+        </div>
+        <div class="hero-image-container"><img src="imagen_logo.png" alt="Hero Logo"></div>
+    </section>
+
+    <section class="que-ofrecemos">
+        <h2>Servicios Especializados</h2>
+        <div class="grid-detalles">
+            <div class="item-detalle"><i class="fas fa-laptop-code"></i><h3>Páginas Web</h3><p>Presencia digital profesional para que tus clientes te encuentren fácilmente en la web.</p></div>
+            <div class="item-detalle"><i class="fas fa-shopping-basket"></i><h3>Tiendas Online</h3><p>Vendé tus productos las 24 horas con sistemas de carrito de compras automáticos.</p></div>
+            <div class="item-detalle"><i class="fas fa-search-location"></i><h3>SEO Profesional</h3><p>Aparecé en los primeros lugares de Google cuando busquen tus servicios en PJC.</p></div>
+        </div>
+    </section>
+
+    <section class="que-hacemos">
+        <div class="grid-servicios">
+            <div class="card-servicio"><div class="icon-container"><i class="fas fa-clock"></i></div><div><h3>Entrega en 24 Horas</h3><p>Tu negocio no puede esperar. Lanzamos tu sitio en tiempo récord con calidad garantizada.</p></div></div>
+            <div class="card-servicio"><div class="icon-container"><i class="fas fa-layer-group"></i></div><div><h3>Dominio Incluido</h3><p>Registramos tu nombre propio en la web para que tengas identidad profesional única.</p></div></div>
+            <div class="card-servicio"><div class="icon-container"><i class="fas fa-server"></i></div><div><h3>Hosting Ilimitado</h3><p>Potencia y espacio sin restricciones para que tu web vuele y nunca se caiga.</p></div></div>
+            <div class="card-servicio"><div class="icon-container"><i class="fas fa-mobile-alt"></i></div><div><h3>Diseño Responsivo</h3><p>Tu página se adaptará perfectamente a celulares, tablets y computadoras de escritorio.</p></div></div>
+            <div class="card-servicio"><div class="icon-container"><i class="fas fa-shield-alt"></i></div><div><h3>Certificado SSL</h3><p>Seguridad total para tus visitantes con el candado verde y navegación encriptada.</p></div></div>
+            <div class="card-servicio"><div class="icon-container"><i class="fas fa-rocket"></i></div><div><h3>Landing Express</h3><p>Estrategias de una sola página diseñadas específicamente para convertir visitas en ventas.</p></div></div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Nosotros</h4>
+                <img src="imagen_logo.png" alt="Logo Footer" style="width:150px; margin-bottom:15px; filter: brightness(0) invert(1);">
+                <p>Apoyando al emprendedor de Pedro Juan Caballero con soluciones tecnológicas de última generación.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Blog & Dudas</h4>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)"><span>¿Qué es el SEO?</span><i class="fas fa-chevron-down"></i></div>
+                        <div class="faq-answer">Es la optimización para motores de búsqueda, permitiendo que tu web aparezca en los primeros lugares de Google.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)"><span>¿Por qué elegirnos?</span><i class="fas fa-chevron-down"></i></div>
+                        <div class="faq-answer">Ofrecemos soporte local en PJC y una velocidad de entrega inigualable de 24 horas.</div>
+                    </div>
+                </div>
+                
+                <div class="dev-card">
+                    <div class="dev-img"><i class="fas fa-user"></i></div>
+                    <div class="dev-info"><span>Desarrollador:</span><br><b>Luis Anibal Aguilera</b></div>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Promociones</h4>
+                <p><i class="fas fa-shopping-cart" style="color:var(--azul-brillo)"></i> Tiendas: 400.000 Gs.</p>
+                <p><i class="fas fa-rocket" style="color:var(--azul-brillo)"></i> Landings: 200.000 Gs.</p>
+            </div>
+        </div>
+
+        <div class="pagos-container">
+            <h5>MÉTODOS DE PAGO</h5>
+            <div class="metodos-pago">
+                <img src="Visa-Logo-PNG-File.png" alt="Visa">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1280px-Mastercard-logo.svg.png" alt="Mastercard">
+                <img src="https://www.bancard.com.py/storage/app/media/marcas/Mango.png" alt="Mango App">
+                <div style="background: #ffcc00; color: #000; padding: 5px 12px; border-radius: 4px; font-size: 0.8rem; font-weight: bold;">EFECTIVO / GIROS</div>
+            </div>
+            <p style="margin-top: 30px; opacity: 0.4; font-size: 0.8rem;">&copy; 2026 Sitios Web Paraguay. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            item.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
